@@ -1,0 +1,111 @@
+/* ============================================
+   STYLE.CSS — Variables et styles globaux
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  /* Couleurs principales */
+  --text:         #5c5566;
+  --text-h:       #1a1025;
+  --bg:           #faf9f7;
+  --border:       #ede8e3;
+  --code-bg:      #f4f0eb;
+
+  /* Couleur accent violette (conservée depuis l'original) */
+  --accent:        #aa3bff;
+  --accent-bg:     rgba(170, 59, 255, 0.08);
+  --accent-border: rgba(170, 59, 255, 0.35);
+
+  /* Nouvelles variables de design */
+  --card-bg:      #ffffff;
+  --card-shadow:  0 2px 12px rgba(26, 16, 37, 0.07), 0 1px 3px rgba(26, 16, 37, 0.04);
+  --card-shadow-hover: 0 12px 32px rgba(26, 16, 37, 0.13), 0 4px 8px rgba(26, 16, 37, 0.06);
+  --radius:       14px;
+  --radius-sm:    8px;
+
+  /* Couleurs badge/prix */
+  --green:        #16a34a;
+  --green-bg:     #f0fdf4;
+
+  /* Typographie */
+  --font-titre:   'Playfair Display', Georgia, serif;
+  --font-corps:   'DM Sans', system-ui, sans-serif;
+
+  font-family: var(--font-corps);
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Mode sombre */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text:         #9ca3af;
+    --text-h:       #f3f4f6;
+    --bg:           #0f0e13;
+    --border:       #2a2535;
+    --code-bg:      #1a1825;
+    --accent:       #c084fc;
+    --accent-bg:    rgba(192, 132, 252, 0.12);
+    --accent-border:rgba(192, 132, 252, 0.4);
+    --card-bg:      #1a1825;
+    --card-shadow:  0 2px 12px rgba(0,0,0,0.3);
+    --card-shadow-hover: 0 12px 32px rgba(0,0,0,0.5);
+    --green:        #4ade80;
+    --green-bg:     rgba(74, 222, 128, 0.1);
+  }
+}
+
+/* Reset de base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  min-height: 100svh;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-corps);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-titre);
+  color: var(--text-h);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
+}
+
+p { margin: 0; }
+
+/* Transition globale */
+a, button {
+  transition: all 0.2s ease;
+}
